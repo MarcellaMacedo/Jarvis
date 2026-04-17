@@ -1,0 +1,73 @@
+#Linux ou wsl:
+nano jarvis.sh
+
+#Bash
+#!/bin/bash
+
+clear
+
+echo "🤖 Jarvis iniciado..."
+echo "Digite um comando (ou 'sair' para encerrar)"
+
+while true
+do
+    echo ""
+    read -p "🧠 Você: " comando
+
+    comando=$(echo "$comando" | tr '[:upper:]' '[:lower:]')
+
+    if [[ "$comando" == "sair" ]]; then
+        echo "Jarvis: Até logo 😄"
+        break
+
+    elif [[ "$comando" == *"olá"* || "$comando" == *"oi"* ]]; then
+        echo "Jarvis: Olá! Como posso ajudar você hoje?"
+
+    elif [[ "$comando" == *"hora"* ]]; then
+        echo "Jarvis: Agora são:"
+        date
+
+    elif [[ "$comando" == *"google"* ]]; then
+        echo "Jarvis: Abrindo o Google 🌐"
+        explorer.exe https://google.com
+
+    elif [[ "$comando" == *"organizar"* ]]; then
+        echo "Jarvis: Organizando seus arquivos 📂"
+
+        mkdir -p organizados/imagens
+        mkdir -p organizados/documentos
+
+        mv *.jpg organizados/imagens 2>/dev/null
+        mv *.png organizados/imagens 2>/dev/null
+        mv *.txt organizados/documentos 2>/dev/null
+
+        echo "Jarvis: Tudo organizado!"
+
+    elif [[ "$comando" == *"limpar"* ]]; then
+        echo "Jarvis: Limpando arquivos 🧹"
+
+        rm -f *.tmp
+        rm -f *.log
+
+        echo "Jarvis: Limpeza concluída!"
+
+    else
+        echo "Jarvis: Não entendi 😅 Tente outro comando."
+    fi
+done
+
+#Dar permissão
+chmod +x jarvis.sh
+
+
+#Executar
+./jarvis.sh
+
+
+
+
+
+
+
+
+
