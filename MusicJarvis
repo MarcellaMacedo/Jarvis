@@ -1,0 +1,30 @@
+#Criar o script
+nano jarvis_musica.sh
+
+#Código
+#!/bin/bash
+
+echo "🤖 Jarvis: Procurando uma música..."
+
+PASTA="/mnt/c/Users/SEU_USUARIO/Downloads"
+
+# Escolhe música aleatória
+musica=$(find "$PASTA" -type f \( -iname "*.mp3" -o -iname "*.wav" -o -iname "*.m4a" \) | shuf -n 1)
+
+if [ -z "$musica" ]; then
+    echo "Jarvis: Não encontrei músicas 😢"
+else
+    echo "Jarvis: Tocando agora 🎵"
+
+    # Converte caminho para formato Windows
+    musica_win=$(wslpath -w "$musica")
+
+    # Abre corretamente no Windows
+    cmd.exe /c start "" "$musica_win"
+fi
+
+#Dar permissão
+chmod +x jarvis_musica.sh
+
+#Executar
+./jarvis_musica.sh
